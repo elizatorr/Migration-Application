@@ -356,7 +356,7 @@ describe("SidebarSegmentedNav", () => {
   });
 
   it("exports NAV_ITEMS correctly", () => {
-    expect(NAV_ITEMS).toHaveLength(6);
+    expect(NAV_ITEMS).toHaveLength(7);
     expect(NAV_ITEMS[0]).toEqual({
       id: "components",
       icon: "component",
@@ -382,17 +382,32 @@ describe("SidebarSegmentedNav", () => {
       tooltip: "sidebar.nav.versionHistory",
     });
     expect(NAV_ITEMS[4]).toEqual({
+      id: "agent",
+      icon: "Bot",
+      label: "sidebar.nav.agent",
+      tooltip: "sidebar.nav.agent",
+    });
+    expect(NAV_ITEMS[5]).toEqual({
       id: "memories",
       icon: "BrainCog",
       label: "memory.sidebarTitle",
       tooltip: "memory.sidebarTitle",
     });
-    expect(NAV_ITEMS[5]).toEqual({
+    expect(NAV_ITEMS[6]).toEqual({
       id: "traces",
       icon: "Activity",
       label: "sidebar.nav.traces",
       tooltip: "sidebar.nav.traces",
     });
+  });
+
+  it("always shows the agent tab", () => {
+    render(<SidebarSegmentedNav />);
+
+    // The tab renders for every flow; eligibility is handled inside the tab.
+    expect(screen.getByTestId("sidebar-nav-agent")).toBeInTheDocument();
+    expect(screen.getByTestId("sidebar-nav-components")).toBeInTheDocument();
+    expect(screen.getByTestId("sidebar-nav-memories")).toBeInTheDocument();
   });
 
   it("sets active section to traces when clicking traces", () => {
