@@ -115,4 +115,4 @@ uv pip install "lfx[bundles]"
 
 This is equivalent to installing `lfx` plus `lfx-bundles[all-no-torch]` (the full provider set minus the torch-pulling `cuga` and `codeagents` providers, so the default install is torch-free).
 For a slimmer image, install only the provider packages a deployment actually executes, for example `uv pip install lfx lfx-openai "lfx-bundles[qdrant]"`.
-There is intentionally no `lfx[all]` extra. `pip install langflow` is the batteries-included install except for torch-gated extras, which are opt-in: `pip install "lfx-bundles[all]"` for the `cuga`/`codeagents` components, and `pip install "langflow[docling]"` for the File component's docling conversion path.
+There is intentionally no `lfx[all]` extra; use `langflow` for the server plus default curated bundles, and install `lfx-bundles` explicitly for the long-tail providers. Torch-gated extras stay opt-in even then: `pip install "lfx-bundles[all]"` adds the `cuga`/`codeagents` components, and `pip install "langflow[docling]"` adds the File component's docling conversion path.
