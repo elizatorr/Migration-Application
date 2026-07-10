@@ -336,6 +336,11 @@ module.exports = {
         },
         {
           type: "doc",
+          id: "Lfx/lfx-prewarm",
+          label: "Pre-warm LFX"
+        },
+        {
+          type: "doc",
           id: "Lfx/lfx-mcp",
           label: "Build flows with the LFX MCP server"
         },
